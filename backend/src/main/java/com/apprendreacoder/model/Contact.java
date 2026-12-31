@@ -7,12 +7,19 @@ public class Contact {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+    @Column(nullable=false)
     private String nom;
+    @Column(nullable=false)
     private String prenom;
+    @Column(nullable=false, unique = true)
     private String email;
+    @Column(nullable=false)
     private String poste;
+    @Column(nullable=false)
     private String direction;
+    @Column(nullable=false)
     private String bureau;
+    @Column(nullable=false)
     private String telephone;
 
     @ManyToOne
@@ -90,6 +97,14 @@ public class Contact {
 
     public Utilisateur getUtilisateur() {
         return utilisateur;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
     }
 
     public void setUtilisateur(Utilisateur utilisateur) {
